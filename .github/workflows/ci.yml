@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        package: [agentcall, sandbox, reviewbot]
+        package: [agentcall, sandbox]
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6

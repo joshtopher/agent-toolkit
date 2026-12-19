@@ -2,7 +2,6 @@
 root_packages =
     agentcall
     sandbox
-    reviewbot
 
 [importlinter:contract:independent-core]
 name = agentcall and sandbox stay independent of each other
@@ -10,20 +9,3 @@ type = independence
 modules =
     agentcall
     sandbox
-
-[importlinter:contract:reviewbot-deps]
-name = reviewbot only builds on agentcall
-type = forbidden
-source_modules =
-    reviewbot
-forbidden_modules =
-    sandbox
-
-[importlinter:contract:leaf-libraries]
-name = agentcall and sandbox never import reviewbot
-type = forbidden
-source_modules =
-    agentcall
-    sandbox
-forbidden_modules =
-    reviewbot

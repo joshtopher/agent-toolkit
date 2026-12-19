@@ -6,7 +6,6 @@ requires-python = ">=3.11"
 members = [
     "agent-toolkit",
     "jf-agentcall",
-    "jf-reviewbot",
     "jf-sandbox",
 ]
 
@@ -19,7 +18,6 @@ source = { virtual = "." }
 dev = [
     { name = "import-linter" },
     { name = "jf-agentcall" },
-    { name = "jf-reviewbot" },
     { name = "jf-sandbox" },
     { name = "pytest" },
     { name = "ruff" },
@@ -31,7 +29,6 @@ dev = [
 dev = [
     { name = "import-linter", specifier = ">=2.1" },
     { name = "jf-agentcall", editable = "packages/agentcall" },
-    { name = "jf-reviewbot", editable = "packages/reviewbot" },
     { name = "jf-sandbox", editable = "packages/sandbox" },
     { name = "pytest", specifier = ">=8" },
     { name = "ruff", specifier = ">=0.6" },
@@ -181,17 +178,6 @@ wheels = [
 name = "jf-agentcall"
 version = "0.1.0"
 source = { editable = "packages/agentcall" }
-
-[[package]]
-name = "jf-reviewbot"
-version = "0.1.0"
-source = { editable = "packages/reviewbot" }
-dependencies = [
-    { name = "jf-agentcall" },
-]
-
-[package.metadata]
-requires-dist = [{ name = "jf-agentcall", editable = "packages/agentcall" }]
 
 [[package]]
 name = "jf-sandbox"

@@ -13,13 +13,11 @@ members = ["packages/*"]
 [tool.uv.sources]
 jf-agentcall = { workspace = true }
 jf-sandbox = { workspace = true }
-jf-reviewbot = { workspace = true }
 
 [dependency-groups]
 dev = [
   "jf-agentcall",
   "jf-sandbox",
-  "jf-reviewbot",
   "pytest>=8",
   "ruff>=0.6",
   "import-linter>=2.1",
