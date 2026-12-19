@@ -2,10 +2,12 @@
 root_packages =
     agentcall
     sandbox
+    evalkit
 
 [importlinter:contract:independent-core]
-name = agentcall and sandbox stay independent of each other
+name = The building blocks stay independent of each other
 type = independence
 modules =
     agentcall
     sandbox
+    evalkit

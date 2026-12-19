@@ -7,9 +7,8 @@ such as [reviewbot](https://github.com/joshtopher/reviewbot).
 | Package | Install name | What it does |
 | --- | --- | --- |
 | [`agentcall`](packages/agentcall) | `jf-agentcall` | Calls headless Claude Code (`claude -p`) and returns schema-checked JSON, with retries, a cost log and a daily cap |
+| [`evalkit`](packages/evalkit) | `jf-evalkit` | Replayable agent evals: task files, repeated trials in clean workspaces, pass-rate reports |
 | [`sandbox`](packages/sandbox) | `jf-sandbox` | Runs AI-written Python behind an import allowlist, banned calls, a timeout, no network and memory limits |
-
-`evalkit`, the agent test harness, joins next.
 
 ## Using a package from another repo
 
@@ -34,7 +33,7 @@ jf-sandbox = { git = "https://github.com/joshtopher/agent-toolkit", rev = "4ec8c
 
 - Its own `pyproject.toml`, version, README and tests.
 - Other code imports only what its `__init__.py` exports.
-- No imports from any app or agent, and `agentcall` and `sandbox` never import each other.
+- No imports from any app or agent, and the building blocks never import each other.
   `import-linter` checks this in CI.
 - Settings come in as arguments, never hard-coded for one project.
 
