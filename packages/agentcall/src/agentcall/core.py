@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import shutil
 import subprocess
 import time
 from collections.abc import Callable, Sequence
@@ -9,7 +10,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-Runner = Callable[[list[str], str | None, float], subprocess.CompletedProcess]
+Runner = Callable[[list[str], str, str | None, float], subprocess.CompletedProcess]
 
 
 class AgentCallError(RuntimeError):
@@ -30,7 +31,6 @@ class AgentResult:
 
 
 def build_command(
-    prompt: str,
     *,
     schema: dict[str, Any],
     tools: Sequence[str] | None = None,
@@ -39,10 +39,11 @@ def build_command(
     model: str | None = None,
     claude_bin: str = "claude",
 ) -> list[str]:
+    # The prompt goes in on stdin, not the command line: no length limit and no quoting
+    # trouble on Windows.
     cmd = [
-        claude_bin,
+        shutil.which(claude_bin) or claude_bin,
         "-p",
-        prompt,
         "--output-format",
         "json",
         "--json-schema",
@@ -62,9 +63,16 @@ def build_command(
     return cmd
 
 
-def _default_runner(cmd: list[str], cwd: str | None, timeout_s: float):
+def _default_runner(cmd: list[str], prompt: str, cwd: str | None, timeout_s: float):
     return subprocess.run(
-        cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout_s, check=False
+        cmd,
+        input=prompt,
+        cwd=cwd,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        timeout=timeout_s,
+        check=False,
     )
 
 
@@ -135,7 +143,6 @@ def call_agent(
         raise DailyCapExceeded(f"daily cap of {daily_cap} calls reached")
 
     cmd = build_command(
-        prompt,
         schema=schema,
         tools=tools,
         allowed_tools=allowed_tools,
@@ -148,7 +155,7 @@ def call_agent(
     for attempt in range(1, retries + 2):
         start = time.monotonic()
         try:
-            proc = run(cmd, str(cwd) if cwd else None, timeout_s)
+            proc = run(cmd, prompt, str(cwd) if cwd else None, timeout_s)
             data, raw, error = _parse(proc)
         except subprocess.TimeoutExpired:
             data, raw, error = None, {}, f"timed out after {timeout_s}s"

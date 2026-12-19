@@ -21,3 +21,4 @@ print(result.data["n"], result.cost_usd)
 - `daily_cap` counts today's lines in `cost_log` and raises `DailyCapExceeded` at the limit.
 - A failed call (non-zero exit, `is_error`, or no `structured_output`) is retried, then raises `AgentCallError`.
 - `runner` lets tests swap the subprocess for a fake.
+- The prompt is sent on stdin, so long prompts work and nothing needs shell quoting on Windows.
