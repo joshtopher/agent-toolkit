@@ -1,0 +1,14 @@
+[project]
+name = "jf-agentcall"
+version = "0.1.0"
+description = "Call a headless Claude Code agent (claude -p) and get schema-checked JSON back, with retries, a cost log and a daily cap."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agentcall"]

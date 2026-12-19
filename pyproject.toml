@@ -1,0 +1,36 @@
+[project]
+name = "agent-toolkit"
+version = "0.0.0"
+description = "Workspace root for Josh's shared agent libraries. Not a package itself."
+requires-python = ">=3.11"
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["packages/*"]
+
+[tool.uv.sources]
+jf-agentcall = { workspace = true }
+jf-sandbox = { workspace = true }
+jf-reviewbot = { workspace = true }
+
+[dependency-groups]
+dev = [
+  "jf-agentcall",
+  "jf-sandbox",
+  "jf-reviewbot",
+  "pytest>=8",
+  "ruff>=0.6",
+  "import-linter>=2.1",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
