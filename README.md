@@ -9,6 +9,7 @@ such as [reviewbot](https://github.com/joshtopher/reviewbot).
 | [`agentcall`](packages/agentcall) | `jf-agentcall` | Calls headless Claude Code (`claude -p`) and returns schema-checked JSON, with retries, a cost log and a daily cap |
 | [`evalkit`](packages/evalkit) | `jf-evalkit` | Replayable agent evals: task files, repeated trials in clean workspaces, pass-rate reports |
 | [`sandbox`](packages/sandbox) | `jf-sandbox` | Runs AI-written Python behind an import allowlist, banned calls, a timeout, no network and memory limits |
+| [`signalkit`](packages/signalkit) | `jf-signalkit` | Outside data as dated signals: Wikipedia views, Polymarket odds, Congress trades, the pizza index |
 
 ## Using a package from another repo
 

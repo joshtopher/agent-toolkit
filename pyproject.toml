@@ -14,12 +14,14 @@ members = ["packages/*"]
 jf-agentcall = { workspace = true }
 jf-sandbox = { workspace = true }
 jf-evalkit = { workspace = true }
+jf-signalkit = { workspace = true }
 
 [dependency-groups]
 dev = [
   "jf-agentcall",
   "jf-sandbox",
   "jf-evalkit",
+  "jf-signalkit",
   "pytest>=8",
   "ruff>=0.6",
   "import-linter>=2.1",

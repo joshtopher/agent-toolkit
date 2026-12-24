@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        package: [agentcall, sandbox, evalkit]
+        package: [agentcall, sandbox, evalkit, signalkit]
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
