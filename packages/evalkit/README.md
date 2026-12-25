@@ -9,8 +9,8 @@ times because agents don't give the same answer twice.
 - **Each trial** runs in a fresh temp folder, optionally a copy of a template folder such as a
   clean repo, so one trial can't leak into the next.
 - **Checks** are plain Python functions you write. They return pass or fail and a reason.
-- **The report** gives each task's pass rate, how many tasks passed every trial, and the time
-  taken, as Markdown for a README and JSON lines for the record.
+- **The report** gives each task's pass rate and how many tasks passed every trial as Markdown
+  for a README, and each trial's result and time taken as JSON lines for the record.
 
 ```toml
 # evals/tasks/reviewer.toml
